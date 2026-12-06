@@ -45,12 +45,12 @@ export default function SignIn() {
   }
 
   return (
-    <div className="flex min-h-screen bg-white p-3">
+    <div className="flex min-h-dvh bg-white sm:p-3">
       {/* form */}
       <div className="flex w-full flex-col px-5 py-5 sm:px-10 lg:w-[46%]">
         <Link to="/" className="flex w-fit items-center gap-2.5"><Mark size={28} /><span className="text-[18px] font-semibold tracking-tight text-slate-900">Throughline</span></Link>
 
-        <div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-10">
+        <div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-7 sm:py-10">
           <h1 className="text-[28px] font-semibold tracking-[-0.02em] text-slate-900">Welcome back</h1>
           <p className="mt-1 text-[15px] text-slate-500">Sign in to your Throughline workspace.</p>
 
@@ -58,7 +58,7 @@ export default function SignIn() {
           <div className="relative mt-7 grid grid-cols-2 rounded-xl bg-mist p-1" role="tablist" aria-label="Sign in as">
             <span className={clsx('absolute bottom-1 top-1 w-[calc(50%-4px)] rounded-[10px] bg-white shadow-[0_1px_3px_rgba(16,24,40,0.12)] transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)]', mode === 'team' ? 'translate-x-[calc(100%+0px)]' : 'translate-x-0')} style={{ left: 4 }} />
             {(['admin', 'team'] as Mode[]).map((m) => (
-              <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => switchMode(m)} className={clsx('relative z-10 flex h-9 items-center justify-center gap-2 text-[14px] font-medium transition-colors', mode === m ? 'text-slate-900' : 'text-slate-500 hover:text-slate-800')}>
+              <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => switchMode(m)} className={clsx('relative z-10 flex h-11 items-center justify-center gap-1.5 text-[14px] font-medium transition-colors sm:h-9 sm:gap-2', mode === m ? 'text-slate-900' : 'text-slate-500 hover:text-slate-800')}>
                 {m === 'admin' ? <ShieldCheck size={15} /> : <Users size={15} />}
                 Sign in as {m === 'admin' ? 'admin' : 'team'}
               </button>
@@ -70,7 +70,7 @@ export default function SignIn() {
               <label className="fade-in block">
                 <span className="mb-1.5 block text-[13px] font-medium text-slate-700">Role</span>
                 <span className="relative block">
-                  <select value={role} onChange={(e) => pickRole(e.target.value as RoleName)} className="input h-11 appearance-none pr-10 text-[15px]">
+                  <select value={role} onChange={(e) => pickRole(e.target.value as RoleName)} className="input h-11 appearance-none pr-10 text-base sm:text-[15px]">
                     {TEAM_ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
                   </select>
                   <ChevronDown size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -83,7 +83,7 @@ export default function SignIn() {
               <span className="mb-1.5 block text-[13px] font-medium text-slate-700">Email</span>
               <span className="relative block">
                 <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input type="email" autoComplete="username" className="input h-11 pl-10 text-[15px]" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <input type="email" autoComplete="username" className="input h-11 pl-10 text-base sm:text-[15px]" value={email} onChange={(e) => setEmail(e.target.value)} />
               </span>
             </label>
 
@@ -91,12 +91,12 @@ export default function SignIn() {
               <span className="mb-1.5 block text-[13px] font-medium text-slate-700">Password</span>
               <span className="relative block">
                 <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input type={show ? 'text' : 'password'} autoComplete="current-password" className="input h-11 pl-10 pr-11 text-[15px]" value={password} onChange={(e) => setPassword(e.target.value)} />
-                <button type="button" onClick={() => setShow(!show)} className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-slate-400 hover:bg-mist hover:text-slate-700" aria-label={show ? 'Hide password' : 'Show password'}>{show ? <EyeOff size={16} /> : <Eye size={16} />}</button>
+                <input type={show ? 'text' : 'password'} autoComplete="current-password" className="input h-11 pl-10 pr-11 text-base sm:text-[15px]" value={password} onChange={(e) => setPassword(e.target.value)} />
+                <button type="button" onClick={() => setShow(!show)} className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-xl text-slate-400 hover:bg-mist hover:text-slate-700" aria-label={show ? 'Hide password' : 'Show password'}>{show ? <EyeOff size={16} /> : <Eye size={16} />}</button>
               </span>
             </label>
 
-            <div className="flex items-center justify-between text-[13px]">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[13px]">
               <label className="flex cursor-pointer items-center gap-2 text-slate-600"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="h-4 w-4 rounded accent-ink" /> Remember me</label>
               <button type="button" className="font-medium text-brand-600 hover:text-brand-700" onClick={() => setError('In production a reset link is emailed. In this demo any password works.')}>Forgot password?</button>
             </div>

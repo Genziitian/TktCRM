@@ -13,8 +13,8 @@ const glass = 'rounded-[22px] border border-white/70 bg-white/85 shadow-[0_30px_
 
 function Seg({ items, active = 0 }: { items: string[]; active?: number }) {
   return (
-    <span className="inline-flex rounded-full bg-[#eef2f8] p-0.5 text-[13px]">
-      {items.map((t, i) => <span key={t} className={clsx('rounded-full px-3 py-1', i === active ? 'bg-white font-medium text-slate-900 shadow-sm' : 'text-slate-500')}>{t}</span>)}
+    <span className="inline-flex rounded-full bg-[#eef2f8] p-0.5 text-xs sm:text-[13px]">
+      {items.map((t, i) => <span key={t} className={clsx('rounded-full px-2 py-1 sm:px-3', i === active ? 'bg-white font-medium text-slate-900 shadow-sm' : 'text-slate-500')}>{t}</span>)}
     </span>
   )
 }
@@ -34,7 +34,7 @@ function MiniChart({ heights, current = 3, tooltip }: { heights: number[]; curre
           <span className="w-9">{[0, 30, 60, 90][i]}</span><span className={clsx('flex-1 border-t', i === 0 ? 'border-slate-300' : 'border-dashed border-[#e4e8ef]')} />
         </div>
       ))}
-      <div className="absolute bottom-0 left-9 right-0 top-0 flex items-end gap-2.5">
+      <div className="absolute bottom-0 left-9 right-0 top-0 flex items-end gap-1 sm:gap-2.5">
         {heights.map((h, i) => {
           const cur = i === current
           const fut = i > current
@@ -46,7 +46,7 @@ function MiniChart({ heights, current = 3, tooltip }: { heights: number[]; curre
                   : fut ? <><div className="h-[7px] bg-[#3d7bf0]" /><div className="flex-1 bg-[#dbe6fb]" /></>
                   : <div className="flex-1 bg-gradient-to-b from-[#cfd5de] to-[#e3e7ee]" />}
               </div>
-              <span className={clsx('absolute bottom-0 text-[11px]', cur ? 'font-semibold text-slate-900' : 'text-slate-400')}>{labels[i]}</span>
+              <span className={clsx('absolute bottom-0 whitespace-nowrap text-[11px]', cur ? 'font-semibold text-slate-900' : 'text-slate-400', !cur && (i - current) % 3 !== 0 && 'hidden sm:inline')}>{labels[i]}</span>
             </div>
           )
         })}
@@ -70,7 +70,7 @@ export function ProductStage() {
   const [n, setN] = useState(0)
   useEffect(() => { const t = setInterval(() => setN((x) => (x + 1) % NOTES.length), 3200); return () => clearInterval(t) }, [])
   return (
-    <section className="mx-auto max-w-[1440px] px-4 pb-28 pt-24 sm:px-8" aria-label="Product">
+    <section className="mx-auto max-w-[1440px] px-4 pb-16 pt-14 sm:px-8 sm:pb-28 sm:pt-24" aria-label="Product">
       <div className="mx-auto mb-12 flex max-w-[1320px] flex-wrap items-end justify-between gap-8 px-0 sm:px-6">
         <h2 className="tl-serif tl-h2 max-w-[860px]" data-reveal style={{ fontSize: 'clamp(44px, 5vw, 74px)', lineHeight: 0.98 }}>
           Fix the appliance.<br /><span style={{ color: '#8A8F9A' }}>Skip the follow-up calls.</span>
@@ -86,7 +86,7 @@ export function ProductStage() {
 
       <div className="tl-stage relative overflow-hidden rounded-[30px] bg-[linear-gradient(180deg,#4a7fe8_0%,#5b8cec_35%,#8fb0f1_70%,#dfe7f7_100%)]" data-io>
         <AsciiField variant="blobs" rows={70} cols={300} seed={11} className="absolute inset-0 text-white/45" />
-        <div className="relative mx-auto flex min-h-[720px] max-w-[1320px] flex-col items-center gap-6 px-4 py-12 lg:block lg:py-0">
+        <div className="relative mx-auto flex max-w-[1320px] flex-col items-center gap-4 px-2.5 py-5 sm:gap-6 sm:px-4 sm:py-12 lg:block lg:min-h-[720px] lg:py-0">
           {/* notification pill */}
           <div className={clsx(glass, 'tl-pop z-20 flex w-full max-w-[520px] items-center gap-3 rounded-full py-2 pl-2 pr-2 lg:absolute lg:left-1/2 lg:top-[96px] lg:-translate-x-1/2')} style={d(200)}>
             <Avatar name={NOTES[n][0]} size={40} />
@@ -148,13 +148,13 @@ function Screen({ children, className }: { children: ReactNode; className?: stri
   return (
     <div className={clsx('relative overflow-hidden rounded-[20px] bg-[linear-gradient(180deg,#4a7fe8_0%,#6f9bef_55%,#aac3f3_100%)]', className)}>
       <AsciiField variant="blobs" rows={40} cols={130} seed={5} className="absolute inset-0 text-white/40" />
-      <div className="relative flex h-full items-center justify-center p-5 sm:p-8">{children}</div>
+      <div className="relative flex h-full items-center justify-center p-2 sm:p-8">{children}</div>
     </div>
   )
 }
 function Feature({ title, text, children, delay = 0, tall = 'h-[400px]' }: { title: string; text: string; children: ReactNode; delay?: number; tall?: string }) {
   return (
-    <article className="tl-feature rounded-[28px] border border-[#e4e1d8] bg-white p-3 shadow-[0_20px_40px_-34px_rgba(60,40,20,0.35)]" data-reveal data-io style={d(delay)}>
+    <article className="tl-feature min-w-0 rounded-[28px] border border-[#e4e1d8] bg-white p-3 shadow-[0_20px_40px_-34px_rgba(60,40,20,0.35)]" data-reveal data-io style={d(delay)}>
       <Screen className={tall}>{children}</Screen>
       <div className="px-5 pb-5 pt-6">
         <h3 className="m-0 text-[21px] font-semibold tracking-[-0.01em] text-slate-900">{title}</h3>

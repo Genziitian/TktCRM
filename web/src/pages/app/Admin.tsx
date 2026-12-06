@@ -17,23 +17,25 @@ export function ServiceCenters() {
   return (
     <div>
       <PageHeader title="Service centers (ASC)" subtitle={`${scs.length} centers · ${technicians.length} technicians · routing is by pincode × product category`} />
-      <div className="grid gap-5 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
         <Card pad={false} className="lg:col-span-3">
-          <table className="w-full">
-            <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Center</th><th className="th">Branch</th><th className="th text-right">Techs</th><th className="th text-right">Open</th><th className="th">Rating</th><th className="th">Active</th></tr></thead>
-            <tbody className="divide-y divide-slate-100">
-              {scs.map((s) => (
-                <tr key={s.id} className={`cursor-pointer hover:bg-[#f8fafc] ${sel === s.id ? 'bg-brand-50/50' : ''}`} onClick={() => setSel(s.id)}>
-                  <td className="td font-medium">{s.name}<p className="text-xs font-normal text-slate-500">{s.code}</p></td>
-                  <td className="td">{s.city}</td>
-                  <td className="td text-right">{technicians.filter((t) => t.scId === s.id).length}</td>
-                  <td className="td text-right">{open(s.id)}</td>
-                  <td className="td"><span className="inline-flex items-center gap-1"><Star size={12} className="fill-amber-400 text-amber-400" />{s.rating}</span></td>
-                  <td className="td" onClick={(e) => e.stopPropagation()}><input type="checkbox" checked={s.active} onChange={() => toggle(s.id)} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Center</th><th className="th">Branch</th><th className="th text-right">Techs</th><th className="th text-right">Open</th><th className="th">Rating</th><th className="th">Active</th></tr></thead>
+              <tbody className="divide-y divide-slate-100">
+                {scs.map((s) => (
+                  <tr key={s.id} className={`cursor-pointer hover:bg-[#f8fafc] ${sel === s.id ? 'bg-brand-50/50' : ''}`} onClick={() => setSel(s.id)}>
+                    <td className="td font-medium">{s.name}<p className="text-xs font-normal text-slate-500">{s.code}</p></td>
+                    <td className="td">{s.city}</td>
+                    <td className="td text-right">{technicians.filter((t) => t.scId === s.id).length}</td>
+                    <td className="td text-right">{open(s.id)}</td>
+                    <td className="td"><span className="inline-flex items-center gap-1"><Star size={12} className="fill-amber-400 text-amber-400" />{s.rating}</span></td>
+                    <td className="td" onClick={(e) => e.stopPropagation()}><input type="checkbox" checked={s.active} onChange={() => toggle(s.id)} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </Card>
         <div className="space-y-4 lg:col-span-2">
           <Card title={sc.name}>
@@ -96,61 +98,71 @@ export function Masters() {
       )}
       {tab === 'products' && (
         <Card pad={false}>
-          <table className="w-full">
-            <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">FG code</th><th className="th">Product</th><th className="th">Category</th><th className="th">Warranty</th><th className="th">Installation</th><th className="th text-right">MRP</th><th className="th text-right">BOM parts</th></tr></thead>
-            <tbody className="divide-y divide-slate-100">
-              {pp.rows.map((p) => (
-                <tr key={p.id}><td className="td font-mono text-xs">{p.code}</td><td className="td font-medium">{p.name}</td><td className="td">{lookup.category(p.categoryId)?.name}</td><td className="td">{p.warrantyMonths} months</td><td className="td">{p.installChargeable ? <Badge tone="amber">Chargeable</Badge> : <Badge tone="emerald">Free (claimable)</Badge>}</td><td className="td text-right">{fmtINR(p.mrp)}</td><td className="td text-right">{spareParts.filter((s) => s.productIds.includes(p.id)).length}</td></tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">FG code</th><th className="th">Product</th><th className="th">Category</th><th className="th">Warranty</th><th className="th">Installation</th><th className="th text-right">MRP</th><th className="th text-right">BOM parts</th></tr></thead>
+              <tbody className="divide-y divide-slate-100">
+                {pp.rows.map((p) => (
+                  <tr key={p.id}><td className="td font-mono text-xs">{p.code}</td><td className="td font-medium">{p.name}</td><td className="td">{lookup.category(p.categoryId)?.name}</td><td className="td">{p.warrantyMonths} months</td><td className="td">{p.installChargeable ? <Badge tone="amber">Chargeable</Badge> : <Badge tone="emerald">Free (claimable)</Badge>}</td><td className="td text-right">{fmtINR(p.mrp)}</td><td className="td text-right">{spareParts.filter((s) => s.productIds.includes(p.id)).length}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <Pager {...pp} />
         </Card>
       )}
       {tab === 'parts' && (
         <Card pad={false}>
-          <table className="w-full">
-            <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Part code</th><th className="th">Description</th><th className="th">Part warranty</th><th className="th text-right">MRP</th><th className="th text-right">ASC price</th><th className="th text-right">Models</th></tr></thead>
-            <tbody className="divide-y divide-slate-100">
-              {sp.rows.map((p) => (
-                <tr key={p.id}><td className="td font-mono text-xs">{p.code}</td><td className="td font-medium">{p.name}</td><td className="td">{p.warrantyMonths === 0 ? <Badge tone="rose">0 days</Badge> : p.warrantyMonths >= 60 ? <Badge tone="emerald">{p.warrantyMonths / 12} years</Badge> : `${p.warrantyMonths} months`}</td><td className="td text-right">{fmtINR(p.mrp)}</td><td className="td text-right">{fmtINR(p.ascPrice)}</td><td className="td text-right">{p.productIds.length}</td></tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Part code</th><th className="th">Description</th><th className="th">Part warranty</th><th className="th text-right">MRP</th><th className="th text-right">ASC price</th><th className="th text-right">Models</th></tr></thead>
+              <tbody className="divide-y divide-slate-100">
+                {sp.rows.map((p) => (
+                  <tr key={p.id}><td className="td font-mono text-xs">{p.code}</td><td className="td font-medium">{p.name}</td><td className="td">{p.warrantyMonths === 0 ? <Badge tone="rose">0 days</Badge> : p.warrantyMonths >= 60 ? <Badge tone="emerald">{p.warrantyMonths / 12} years</Badge> : `${p.warrantyMonths} months`}</td><td className="td text-right">{fmtINR(p.mrp)}</td><td className="td text-right">{fmtINR(p.ascPrice)}</td><td className="td text-right">{p.productIds.length}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <Pager {...sp} />
         </Card>
       )}
       {tab === 'routing' && (
         <Card pad={false}>
-          <table className="w-full">
-            <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Pincode</th><th className="th">Brand · Category</th><th className="th">Service center</th><th className="th">Branch</th></tr></thead>
-            <tbody className="divide-y divide-slate-100">
-              {rp.rows.map((r, i) => <tr key={i}><td className="td font-mono">{r.pin}</td><td className="td">{lookup.brand(lookup.category(r.c)!.brandId)?.name} · {lookup.category(r.c)?.name}</td><td className="td">{r.sc.name}</td><td className="td">{r.sc.branchCode}</td></tr>)}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Pincode</th><th className="th">Brand · Category</th><th className="th">Service center</th><th className="th">Branch</th></tr></thead>
+              <tbody className="divide-y divide-slate-100">
+                {rp.rows.map((r, i) => <tr key={i}><td className="td font-mono">{r.pin}</td><td className="td">{lookup.brand(lookup.category(r.c)!.brandId)?.name} · {lookup.category(r.c)?.name}</td><td className="td">{r.sc.name}</td><td className="td">{r.sc.branchCode}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
           <Pager {...rp} />
         </Card>
       )}
       {tab === 'sla' && (
         <Card pad={false}>
-          <table className="w-full">
-            <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Call type</th><th className="th">Metro</th><th className="th">Tier 2</th><th className="th">Rural</th><th className="th">Escalation</th></tr></thead>
-            <tbody className="divide-y divide-slate-100">
-              {[...new Set(slaRules.map((r) => r.callType))].map((ct) => (
-                <tr key={ct}><td className="td font-medium">{ct}</td>{(['Metro', 'Tier 2', 'Rural'] as const).map((tier) => <td key={tier} className="td">{slaRules.find((r) => r.callType === ct && r.tier === tier)?.hours} h</td>)}<td className="td text-xs text-slate-500">75% → ASC owner · 100% → Branch · 150% → Service Manager</td></tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Call type</th><th className="th">Metro</th><th className="th">Tier 2</th><th className="th">Rural</th><th className="th">Escalation</th></tr></thead>
+              <tbody className="divide-y divide-slate-100">
+                {[...new Set(slaRules.map((r) => r.callType))].map((ct) => (
+                  <tr key={ct}><td className="td font-medium">{ct}</td>{(['Metro', 'Tier 2', 'Rural'] as const).map((tier) => <td key={tier} className="td">{slaRules.find((r) => r.callType === ct && r.tier === tier)?.hours} h</td>)}<td className="td text-xs text-slate-500">75% → ASC owner · 100% → Branch · 150% → Service Manager</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </Card>
       )}
       {tab === 'rate' && (
         <Card pad={false}>
-          <table className="w-full">
-            <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Category</th><th className="th">Call type</th><th className="th">Warranty</th><th className="th text-right">Payout to ASC</th></tr></thead>
-            <tbody className="divide-y divide-slate-100">
-              {rateCards.slice(0, 24).map((r) => <tr key={r.id}><td className="td">{lookup.brand(lookup.category(r.categoryId)!.brandId)?.name} · {lookup.category(r.categoryId)?.name}</td><td className="td">{r.callType}</td><td className="td">{r.warranty}</td><td className="td text-right">{fmtINR(r.amount)}</td></tr>)}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Category</th><th className="th">Call type</th><th className="th">Warranty</th><th className="th text-right">Payout to ASC</th></tr></thead>
+              <tbody className="divide-y divide-slate-100">
+                {rateCards.slice(0, 24).map((r) => <tr key={r.id}><td className="td">{lookup.brand(lookup.category(r.categoryId)!.brandId)?.name} · {lookup.category(r.categoryId)?.name}</td><td className="td">{r.callType}</td><td className="td">{r.warranty}</td><td className="td text-right">{fmtINR(r.amount)}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
         </Card>
       )}
       {tab === 'templates' && (
@@ -191,7 +203,7 @@ export function Imports() {
   return (
     <div>
       <PageHeader title="Excel uploader & SAP bridge" subtitle="There is no live SAP integration. Approved POs are exported in SAP format, and the SAP status dump is imported back with row-level checks." />
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Card title="1 · Export to SAP">
           <p className="text-sm text-slate-600">{pos.filter((p) => p.status === 'Approved').length} approved POs are waiting to be sent to SAP.</p>
           <button className="btn-secondary mt-3 w-full" onClick={() => { downloadCsv('po_export_for_sap.csv', pos.filter((p) => p.status === 'Approved').flatMap((p) => p.lines.map((l) => ({ PO: p.number, Material: lookup.part(l.partId)?.code, Qty: l.qty, Type: l.warrantyStatus === 'In Warranty' ? 'FOC' : 'CHG' })))); add({ type: 'SAP PO export', file: 'po_export_for_sap.csv', rows: pos.filter((p) => p.status === 'Approved').length, errors: 0, status: 'Completed' }) }}><Download size={16} /> Download SAP upload file</button>
@@ -213,25 +225,27 @@ export function Imports() {
               {result.errors > 0 && <ul className="mt-1 list-disc pl-5 text-xs"><li>Row 14: pincode "41100" must be 6 digits</li><li>Row 37: unknown part code SP-CHI-9999</li>{result.errors > 2 && <li>…and {result.errors - 2} more (download error file)</li>}</ul>}
             </div>
           )}
-          <div className="mt-3 flex justify-end gap-2">
+          <div className="mt-3 flex flex-wrap justify-end gap-2">
             <button className="btn-secondary" disabled={!file} onClick={validate}>Validate (dry run)</button>
             <button className="btn-primary" disabled={stage !== 'validated'} onClick={commit}>Import valid rows</button>
           </div>
         </Card>
       </div>
       <Card title="Upload history" className="mt-5" pad={false}>
-        <table className="w-full">
-          <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">When</th><th className="th">Type</th><th className="th">File</th><th className="th text-right">Rows</th><th className="th text-right">Errors</th><th className="th">Status</th><th className="th">By</th></tr></thead>
-          <tbody className="divide-y divide-slate-100">
-            {jobs.map((j) => (
-              <tr key={j.id}>
-                <td className="td whitespace-nowrap">{fmtDateTime(j.at)}</td><td className="td">{j.type}</td><td className="td font-mono text-xs">{j.file}</td><td className="td text-right">{j.rows}</td><td className="td text-right">{j.errors}</td>
-                <td className="td">{j.status === 'Completed' ? <Badge tone="emerald"><CheckCircle2 size={12} /> Completed</Badge> : j.status === 'Failed' ? <Badge tone="rose"><XCircle size={12} /> Failed</Badge> : <Badge tone="amber"><AlertTriangle size={12} /> {j.status}</Badge>}</td>
-                <td className="td">{j.by}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">When</th><th className="th">Type</th><th className="th">File</th><th className="th text-right">Rows</th><th className="th text-right">Errors</th><th className="th">Status</th><th className="th">By</th></tr></thead>
+            <tbody className="divide-y divide-slate-100">
+              {jobs.map((j) => (
+                <tr key={j.id}>
+                  <td className="td whitespace-nowrap">{fmtDateTime(j.at)}</td><td className="td">{j.type}</td><td className="td font-mono text-xs">{j.file}</td><td className="td text-right">{j.rows}</td><td className="td text-right">{j.errors}</td>
+                  <td className="td">{j.status === 'Completed' ? <Badge tone="emerald"><CheckCircle2 size={12} /> Completed</Badge> : j.status === 'Failed' ? <Badge tone="rose"><XCircle size={12} /> Failed</Badge> : <Badge tone="amber"><AlertTriangle size={12} /> {j.status}</Badge>}</td>
+                  <td className="td">{j.by}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </Card>
     </div>
   )
@@ -256,20 +270,22 @@ export function Users() {
       {tab === 'users' ? (
         <Card pad={false}>
           <div className="border-b border-slate-200 p-3"><select className="input w-auto" value={role} onChange={(e) => setRole(e.target.value)}><option value="">All roles</option>{roles.map((r) => <option key={r.name}>{r.name}</option>)}</select></div>
-          <table className="w-full">
-            <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">User</th><th className="th">Role</th><th className="th">Data scope</th><th className="th">Last login</th><th className="th">Active</th></tr></thead>
-            <tbody className="divide-y divide-slate-100">
-              {paged.rows.map((u) => (
-                <tr key={u.id}>
-                  <td className="td"><p className="font-medium">{u.name}</p><p className="text-xs text-slate-500">{u.email}</p></td>
-                  <td className="td"><Badge tone="pink">{u.role}</Badge></td>
-                  <td className="td">{u.scope}</td>
-                  <td className="td">{timeAgo(u.lastLogin)}</td>
-                  <td className="td"><button onClick={() => toggle(u.id)} className={`relative h-5 w-9 rounded-full transition ${u.active ? 'bg-emerald-500' : 'bg-slate-300'}`} aria-label="Toggle active"><span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition ${u.active ? 'left-4' : 'left-0.5'}`} /></button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">User</th><th className="th">Role</th><th className="th">Data scope</th><th className="th">Last login</th><th className="th">Active</th></tr></thead>
+              <tbody className="divide-y divide-slate-100">
+                {paged.rows.map((u) => (
+                  <tr key={u.id}>
+                    <td className="td"><p className="font-medium">{u.name}</p><p className="text-xs text-slate-500">{u.email}</p></td>
+                    <td className="td"><Badge tone="pink">{u.role}</Badge></td>
+                    <td className="td">{u.scope}</td>
+                    <td className="td">{timeAgo(u.lastLogin)}</td>
+                    <td className="td"><button onClick={() => toggle(u.id)} className={`relative h-5 w-9 rounded-full transition ${u.active ? 'bg-emerald-500' : 'bg-slate-300'}`} aria-label="Toggle active"><span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition ${u.active ? 'left-4' : 'left-0.5'}`} /></button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <Pager {...paged} />
         </Card>
       ) : (

@@ -185,16 +185,16 @@ export default function Dashboard() {
             {legend.map(([c, l]) => <span key={l} className="inline-flex items-center gap-2"><span className={clsx('h-2.5 w-2.5 rounded-full', c)} />{l}</span>)}
           </div>
         </div>
-        <div className="grid w-full max-w-[730px] grid-cols-3 divide-x divide-[#e3e7ee] rounded-[22px] bg-mist px-2 py-5">
+        <div className="grid w-full max-w-[730px] grid-cols-3 divide-x divide-[#e3e7ee] rounded-[22px] bg-mist px-1 py-4 sm:px-2 sm:py-5">
           {[
             { l: 'Scheduled', v: kpis.scheduled, s: `${kpis.confirmed} OTP-confirmed`, c: 'text-brand-600', to: '/app/appointments' },
             { l: 'SLA breached', v: kpis.breached, s: `${kpis.breached72} over 3 days`, c: 'text-rose-600', to: '/app/tickets?sla=breached' },
             { l: 'Avg. turnaround', v: `${kpis.tat}h`, s: `${kpis.tatDelta > 0 ? '+' : kpis.tatDelta < 0 ? '−' : '±'}${Math.abs(kpis.tatDelta)}h vs last ${PERIOD_WORD[period]}`, c: kpis.tatDelta <= 0 ? 'text-emerald-600' : 'text-rose-600', to: '/app/reports' },
           ].map((k) => (
-            <Link key={k.l} to={k.to} className="group px-5">
-              <p className="flex items-center gap-1 text-[15px] text-slate-500">{k.l}<ArrowUpRight size={14} className="opacity-0 transition group-hover:opacity-100" /></p>
-              <p className="mt-1.5 text-[32px] font-semibold leading-none tracking-[-0.02em] text-slate-900 tabular-nums">{k.v}</p>
-              <p className={clsx('mt-2 text-[15px]', k.c)}>{k.s}</p>
+            <Link key={k.l} to={k.to} className="group px-2 sm:px-5">
+              <p className="flex items-center gap-1 text-xs text-slate-500 sm:text-[15px]">{k.l}<ArrowUpRight size={14} className="hidden opacity-0 transition group-hover:opacity-100 sm:block" /></p>
+              <p className="mt-1.5 text-2xl font-semibold leading-none tracking-[-0.02em] text-slate-900 tabular-nums sm:text-[32px]">{k.v}</p>
+              <p className={clsx('mt-2 text-xs sm:text-[15px]', k.c)}>{k.s}</p>
             </Link>
           ))}
         </div>
@@ -204,11 +204,11 @@ export default function Dashboard() {
       <div className="relative mt-8 h-[290px] pl-14" onMouseLeave={() => setHover(null)}>
         {[3, 2, 1, 0].map((i) => (
           <div key={i} className="absolute left-0 right-0 flex items-center" style={{ bottom: 34 + (i / 3) * 230 }}>
-            <span className="w-14 text-[14px] text-slate-500 tabular-nums">{chart.step * i}</span>
+            <span className="w-9 text-xs text-slate-500 tabular-nums sm:w-14 sm:text-[14px]">{chart.step * i}</span>
             <span className={clsx('flex-1', i === 0 ? 'border-t border-slate-300' : 'border-t border-dashed border-[#e4e7ed]')} />
           </div>
         ))}
-        <div className="absolute bottom-0 left-14 right-0 top-0 flex items-end gap-3 lg:gap-5">
+        <div className="absolute bottom-0 left-9 right-0 top-0 flex items-end gap-1 sm:left-14 sm:gap-3 lg:gap-5">
           {chart.bars.map((b, idx) => {
             const total = b.k > 0 ? b.forecast : b.closed + b.toCome
             const hTotal = (total / chart.top) * 230
@@ -236,7 +236,7 @@ export default function Dashboard() {
                     </div>
                   )}
                 </div>
-                <span className={clsx('absolute bottom-0 text-[14px] tabular-nums', isCur ? 'font-semibold text-slate-900' : 'text-slate-500')}>{b.label}</span>
+                <span className={clsx('absolute bottom-0 whitespace-nowrap text-xs tabular-nums sm:text-[14px]', isCur ? 'font-semibold text-slate-900' : 'text-slate-500', !isCur && b.k % 3 !== 0 && 'hidden sm:inline')}>{b.label}</span>
               </div>
             )
           })}
@@ -246,12 +246,12 @@ export default function Dashboard() {
       <div className="my-7 border-t border-[#eceef2]" />
 
       {/* bottom: table + action card */}
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_470px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_470px]">
         <section>
-          <div className="mb-3 flex items-center gap-3">
+          <div className="mb-3 flex flex-wrap items-center gap-2 sm:gap-3">
             <h2 className="text-[20px] font-semibold text-slate-900">Open tickets</h2>
             <span className="text-[15px] text-slate-500">{rows.list.length} of {rows.total}</span>
-            <div className="ml-auto flex rounded-full bg-mist p-1">
+            <div className="flex rounded-full bg-mist p-1 sm:ml-auto">
               {(['This week', 'All'] as const).map((t) => (
                 <button key={t} onClick={() => { setTab(t); setSelected(null) }} className={clsx('rounded-full px-3.5 py-1 text-[15px]', tab === t ? 'bg-white font-medium text-slate-900 shadow-sm' : 'text-slate-600')}>{t}</button>
               ))}
@@ -350,7 +350,7 @@ function VisitCard({ ticket, index, total, onPrev, onNext }: { ticket?: Ticket; 
 
   return (
     <aside className="rounded-[26px] bg-mist p-2">
-      <div className="flex items-center gap-2 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2 px-3 py-3 sm:px-4">
         <Sparkles size={18} className="text-brand-500" />
         <span className="text-[17px] font-semibold text-slate-900">Visit confirmation</span>
         <span className="ml-auto flex items-center gap-1 text-[15px] text-slate-500">
@@ -361,7 +361,7 @@ function VisitCard({ ticket, index, total, onPrev, onNext }: { ticket?: Ticket; 
           </> : <button onClick={onNext} className="rounded-full px-2 py-0.5 text-[13px] hover:bg-white">Back to queue</button>}
         </span>
       </div>
-      <div key={ticket.id} className="fade-in rounded-[20px] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.05)]">
+      <div key={ticket.id} className="fade-in rounded-[20px] bg-white p-3 shadow-[0_1px_2px_rgba(16,24,40,0.05)] sm:p-5">
         <div className="flex items-start gap-3">
           <Avatar name={c.name} size={44} />
           <div className="min-w-0 flex-1">
@@ -378,7 +378,7 @@ function VisitCard({ ticket, index, total, onPrev, onNext }: { ticket?: Ticket; 
           <div className="flex justify-between gap-3"><dt className="text-slate-500">Last attempt</dt><dd className="font-medium text-slate-900">{lastTry ? `${new Date(lastTry.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}, ${lastTry.to === 'Door Locked' ? 'door locked' : 'not reachable'}` : 'None yet'}</dd></div>
           <div className="flex justify-between gap-3"><dt className="text-slate-500">Picks up</dt><dd className="font-medium text-slate-900">{picks}</dd></div>
         </dl>
-        <div className="mt-5 flex items-center justify-between gap-3">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex rounded-full bg-mist p-1">
             {(['Polite', 'Firm'] as const).map((t) => (
               <button key={t} onClick={() => setTone(t)} className={clsx('rounded-full px-4 py-1.5 text-[15px]', tone === t ? 'bg-white font-medium text-slate-900 shadow-sm' : 'text-slate-600')}>{t}</button>

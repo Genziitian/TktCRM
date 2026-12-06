@@ -80,10 +80,10 @@ export default function NewTicket() {
   return (
     <div className="mx-auto max-w-5xl">
       <PageHeader title="Register ticket" subtitle="Find customer by mobile → select product → call details. The warranty and service center are worked out automatically." />
-      <ol className="mb-6 flex gap-2">
+      <ol className="mb-6 grid grid-cols-3 gap-1.5 sm:gap-2">
         {['Customer', 'Product', 'Call details'].map((s, i) => (
-          <li key={s} className={clsx('flex flex-1 items-center gap-2 rounded-lg border px-3 py-2 text-sm', step > i + 1 ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : step === i + 1 ? 'border-brand-300 bg-brand-50 font-medium text-brand-700' : 'border-slate-200 bg-white text-slate-400')}>
-            <span className={clsx('flex h-5 w-5 items-center justify-center rounded-full text-xs', step > i + 1 ? 'bg-emerald-500 text-white' : step === i + 1 ? 'bg-brand-600 text-white' : 'bg-slate-200')}>{step > i + 1 ? <Check size={12} /> : i + 1}</span>
+          <li key={s} aria-current={step === i + 1 ? 'step' : undefined} className={clsx('flex items-center gap-1.5 rounded-lg border px-1.5 py-2 text-xs sm:gap-2 sm:px-3 sm:text-sm', step > i + 1 ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : step === i + 1 ? 'border-brand-300 bg-brand-50 font-medium text-brand-700' : 'border-slate-200 bg-white text-slate-400')}>
+            <span className={clsx('flex size-5 shrink-0 items-center justify-center rounded-full text-xs', step > i + 1 ? 'bg-emerald-500 text-white' : step === i + 1 ? 'bg-brand-600 text-white' : 'bg-slate-200')}>{step > i + 1 ? <Check size={12} /> : i + 1}</span>
             {s}
           </li>
         ))}

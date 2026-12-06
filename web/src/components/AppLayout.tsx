@@ -70,14 +70,14 @@ export default function AppLayout() {
   if (!signedIn) return <Navigate to={`/signin?next=${encodeURIComponent(loc.pathname + loc.search)}`} replace />
 
   return (
-    <div className="relative h-screen overflow-hidden bg-[#dfe7f7]">
+    <div className="relative h-dvh overflow-hidden bg-[#dfe7f7]">
       {/* backdrop: blue ASCII band like the reference */}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#4f84ec_0%,#7ba3f1_14%,#c9d8f6_34%,#dfe7f7_55%)]">
         <AsciiField rows={46} cols={320} className="absolute inset-x-0 top-0 text-white/55" />
       </div>
 
-      <div className="relative flex h-full p-2 sm:p-3 lg:p-4">
-        <div className="flex h-full w-full gap-3 rounded-[30px] border border-white/70 bg-[#e8eefb]/90 p-2 shadow-[0_30px_80px_-40px_rgba(30,60,130,0.55)] backdrop-blur-xl lg:p-3">
+      <div className="relative flex h-full sm:p-3 lg:p-4">
+        <div className="flex h-full w-full gap-3 bg-[#e8eefb]/90 backdrop-blur-xl sm:rounded-[30px] sm:border sm:border-white/70 sm:p-2 sm:shadow-[0_30px_80px_-40px_rgba(30,60,130,0.55)] lg:p-3">
           {/* Icon rail; expands over the workspace on hover or keyboard focus */}
           <aside
             className="relative hidden w-[64px] shrink-0 lg:block"
@@ -96,9 +96,9 @@ export default function AppLayout() {
             </div>
           </aside>
 
-          <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[24px] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
-            <header className="mx-4 flex items-center gap-3 border-b border-[#eef0f4] py-3 lg:mx-7">
-              <button className="rounded-full p-2 text-slate-600 hover:bg-mist lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={18} /></button>
+          <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-white sm:rounded-[24px] sm:shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <header className="mx-3 flex items-center gap-2 border-b border-[#eef0f4] py-2 sm:mx-4 sm:gap-3 sm:py-3 lg:mx-7">
+              <button className="grid size-11 shrink-0 place-items-center rounded-full text-slate-600 hover:bg-mist lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open menu" aria-expanded={mobileOpen}><Menu size={20} /></button>
               <nav className="hidden items-center gap-2 text-[15px] sm:flex" aria-label="Breadcrumb">
                 <button onClick={() => navigate(-1)} className="grid h-7 w-7 place-items-center rounded-lg text-slate-400 hover:bg-mist hover:text-slate-700" aria-label="Back"><ChevronLeft size={16} /></button>
                 {CrumbIcon && <CrumbIcon size={17} className="text-slate-500" />}
@@ -110,14 +110,14 @@ export default function AppLayout() {
                   </>
                 ) : <span className="font-medium text-slate-900">{crumb}</span>}
               </nav>
-              <div className="ml-auto flex items-center gap-2.5">
+              <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-2.5">
                 <GlobalSearch />
                 <NotificationsButton />
                 <UserBadge />
               </div>
             </header>
-            <main ref={mainRef} className="flex-1 overflow-y-auto">
-              <div className="mx-auto w-full max-w-[1560px] px-4 pb-10 pt-5 lg:px-7">
+            <main ref={mainRef} className="min-h-0 flex-1 overflow-y-auto">
+              <div className="mx-auto w-full max-w-[1560px] px-3 pb-10 pt-4 sm:px-4 sm:pt-5 lg:px-7">
                 {allowedHere ? <Outlet /> : loc.pathname === '/app' || loc.pathname === '/app/' ? <Navigate to={HOME[role]} replace /> : <NoAccess role={role} crumb={crumb} />}
               </div>
             </main>
@@ -129,7 +129,7 @@ export default function AppLayout() {
         <div className="fixed inset-0 z-40 lg:hidden">
           <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
           <aside className="absolute inset-y-2 left-2 flex w-[284px] rounded-[24px] bg-[#e8eefb] p-2 shadow-2xl">
-            <button className="absolute right-3 top-4 rounded-full p-1.5 text-slate-500 hover:bg-white" onClick={() => setMobileOpen(false)} aria-label="Close menu"><X size={16} /></button>
+            <button className="absolute right-3 top-3 grid size-11 place-items-center rounded-full text-slate-500 hover:bg-white" onClick={() => setMobileOpen(false)} aria-label="Close menu"><X size={18} /></button>
             <Sidebar />
           </aside>
         </div>
@@ -207,7 +207,7 @@ function Sidebar({ collapsed = false }: { collapsed?: boolean }) {
       className={({ isActive }) =>
         clsx(
           'group relative flex shrink-0 items-center gap-3 whitespace-nowrap rounded-xl text-[14px] transition',
-          collapsed ? 'h-9 w-9 justify-center' : 'h-9 px-3',
+          collapsed ? 'h-9 w-9 justify-center' : 'h-11 px-3 lg:h-9',
           isActive ? 'bg-ink font-medium text-white shadow-[0_8px_18px_-10px_rgba(17,20,26,0.8)]' : 'text-slate-600 hover:bg-white/70 hover:text-slate-900',
         )
       }
@@ -349,7 +349,7 @@ function RoleMenu() {
 function NotificationsButton() {
   const toast = useStore((s) => s.toast)
   return (
-    <button className="relative rounded-full p-2.5 text-slate-600 hover:bg-mist" aria-label="Notifications" onClick={() => toast('3 tickets breached SLA in the last hour', 'info')}>
+    <button className="relative grid size-11 shrink-0 place-items-center rounded-full text-slate-600 hover:bg-mist sm:size-10" aria-label="Notifications" onClick={() => toast('3 tickets breached SLA in the last hour', 'info')}>
       <Bell size={19} />
       <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-brand-500 ring-2 ring-white" />
     </button>
@@ -384,11 +384,12 @@ function GlobalSearch() {
     return out
   }, [q, tickets, customers, assets])
   return (
-    <div className="relative w-44 sm:w-64 lg:w-[330px]">
-      <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+    <div className="relative min-w-0 flex-1 sm:max-w-64 lg:max-w-[330px]">
+      <Search size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 sm:left-4" />
       <input
         ref={inputRef}
-        className="h-11 w-full rounded-full border border-[#e7eaf0] bg-white pl-11 pr-14 text-[15px] outline-none placeholder:text-slate-400 focus:border-brand-300 focus:ring-4 focus:ring-brand-50"
+        className="h-11 w-full rounded-full border border-[#e7eaf0] bg-white pl-9 pr-3 text-base outline-none placeholder:text-slate-400 focus:border-brand-300 focus:ring-4 focus:ring-brand-50 sm:pl-11 sm:pr-14 sm:text-[15px]"
+        aria-label="Search tickets"
         placeholder="Search tickets"
         value={q}
         onChange={(e) => { setQ(e.target.value); setOpen(true) }}
@@ -399,7 +400,7 @@ function GlobalSearch() {
       {open && results.length > 0 && (
         <div className="fade-in absolute left-0 right-0 top-12 z-40 max-h-80 overflow-y-auto rounded-2xl border border-[#e7eaf0] bg-white p-1.5 shadow-xl">
           {results.map((r, i) => (
-            <button key={i} className="block w-full rounded-xl px-3 py-2 text-left hover:bg-mist" onMouseDown={() => { navigate(r.to); setQ(''); setOpen(false) }}>
+            <button key={i} className="block w-full rounded-xl px-3 py-2 text-left hover:bg-mist" onMouseDown={(e) => e.preventDefault()} onClick={() => { navigate(r.to); setQ(''); setOpen(false) }}>
               <p className="text-sm font-medium text-slate-800">{r.label}</p>
               <p className="text-xs text-slate-500">{r.sub}</p>
             </button>

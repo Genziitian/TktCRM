@@ -253,7 +253,7 @@ export function ChannelSimulator() {
   return (
     <div>
       <PageHeader title="Channel simulator" subtitle="Play a dummy flow for each use case, or chat manually" actions={<button className="btn-secondary" onClick={() => restart(channel)}><RotateCcw size={16} /> Reset chat</button>} />
-      <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
         <div>
           <Tabs<Source> value={channel} onChange={restart} tabs={[{ id: 'WhatsApp', label: 'WhatsApp' }, { id: 'Website', label: 'Website bot' }, { id: 'Voice Bot', label: 'Voice bot (IVR)' }]} />
           <div className="mx-auto flex h-[600px] w-full max-w-[380px] flex-col overflow-hidden rounded-[2rem] border-8 border-slate-800 bg-[#efeae2] shadow-xl">
@@ -263,7 +263,7 @@ export function ChannelSimulator() {
             <div ref={chatRef} className="flex-1 space-y-2 overflow-y-auto p-3">
               {msgs.map((m, i) => (
                 <div key={i} className={clsx('flex', m.from === 'user' ? 'justify-end' : 'justify-start')}>
-                  <div className={clsx('max-w-[85%] rounded-lg px-3 py-2 text-sm shadow-sm', m.from === 'user' ? 'bg-[#d9fdd3]' : 'bg-white')}>
+                  <div className={clsx('max-w-[85%] rounded-lg px-3 py-2 text-sm wrap-anywhere shadow-sm', m.from === 'user' ? 'bg-[#d9fdd3]' : 'bg-white')}>
                     <p className="whitespace-pre-wrap">{m.text}</p>
                     {m.options && <div className="mt-2 flex flex-col gap-1">{m.options.map((o) => <button key={o} disabled={playing} className="rounded border border-sky-200 px-2 py-1 text-left text-xs text-sky-700 hover:bg-sky-50 disabled:opacity-60" onClick={() => handle(o)}>{o}</button>)}</div>}
                     {m.from === 'user' && <CheckCheck size={12} className="ml-auto mt-0.5 text-sky-500" />}

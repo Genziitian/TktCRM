@@ -70,7 +70,7 @@ export default function TicketDetail() {
         </div>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <Tabs<Tab>
             value={tab}
@@ -146,13 +146,15 @@ function Overview({ t, onPo, onAppt }: { t: Ticket; onPo: () => void; onAppt: ()
                   <div className="flex items-center gap-2"><span className="text-sm font-medium">{po.number}</span><POBadge s={po.status} /></div>
                   <span className="text-xs text-slate-500">Raised {fmtDateTime(po.createdAt)}</span>
                 </div>
-                <table className="w-full">
-                  <tbody className="divide-y divide-slate-100">
-                    {po.lines.map((l, i) => (
-                      <tr key={i}><td className="td">{lookup.part(l.partId)?.name}<span className="ml-2 text-xs text-slate-400">{lookup.part(l.partId)?.code}</span></td><td className="td">×{l.qty}</td><td className="td"><Badge tone={l.warrantyStatus === 'In Warranty' ? 'emerald' : 'rose'}>{l.warrantyStatus}</Badge></td><td className="td text-right">{fmtINR(l.unitPrice * l.qty)}</td></tr>
-                    ))}
-                  </tbody>
-                </table>
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <tbody className="divide-y divide-slate-100">
+                      {po.lines.map((l, i) => (
+                        <tr key={i}><td className="td">{lookup.part(l.partId)?.name}<span className="ml-2 text-xs text-slate-400">{lookup.part(l.partId)?.code}</span></td><td className="td">×{l.qty}</td><td className="td"><Badge tone={l.warrantyStatus === 'In Warranty' ? 'emerald' : 'rose'}>{l.warrantyStatus}</Badge></td><td className="td text-right">{fmtINR(l.unitPrice * l.qty)}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
                 <POStepper po={po} />
               </div>
             ))}
@@ -275,20 +277,22 @@ function CustomerTickets({ t }: { t: Ticket }) {
   return (
     <Card pad={false}>
       {list.length === 0 ? <Empty text="No other tickets for this customer in the last 5 years" /> : (
-        <table className="w-full">
-          <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Ticket</th><th className="th">Product</th><th className="th">Type</th><th className="th">Status</th><th className="th">Created</th></tr></thead>
-          <tbody className="divide-y divide-slate-100">
-            {list.map((x) => (
-              <tr key={x.id} className="hover:bg-[#f8fafc]">
-                <td className="td"><Link className="font-medium text-brand-700 hover:underline" to={`/app/tickets/${x.id}`}>{x.number}</Link></td>
-                <td className="td">{lookup.product(assets.find((a) => a.id === x.assetId)?.productId ?? '')?.name}</td>
-                <td className="td">{x.callType}</td>
-                <td className="td"><StatusBadge s={x.status} /></td>
-                <td className="td">{fmtDate(x.createdAt)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Ticket</th><th className="th">Product</th><th className="th">Type</th><th className="th">Status</th><th className="th">Created</th></tr></thead>
+            <tbody className="divide-y divide-slate-100">
+              {list.map((x) => (
+                <tr key={x.id} className="hover:bg-[#f8fafc]">
+                  <td className="td"><Link className="font-medium text-brand-700 hover:underline" to={`/app/tickets/${x.id}`}>{x.number}</Link></td>
+                  <td className="td">{lookup.product(assets.find((a) => a.id === x.assetId)?.productId ?? '')?.name}</td>
+                  <td className="td">{x.callType}</td>
+                  <td className="td"><StatusBadge s={x.status} /></td>
+                  <td className="td">{fmtDate(x.createdAt)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </Card>
   )
@@ -513,25 +517,27 @@ function SparePOModal({ t, onClose }: { t: Ticket; onClose: () => void }) {
   return (
     <Modal open onClose={onClose} wide title="Request spare parts" footer={<><button className="btn-secondary" onClick={onClose}>Cancel</button><button className="btn-primary" disabled={!chosen.length || !docs.defective} onClick={submit}>Check stock & raise PO</button></>}>
       <p className="mb-3 text-sm text-slate-500">Parts from the BOM of <b>{lookup.product(asset.productId)?.name}</b>. In-hand stock is used first. A PO is only created for the shortfall.</p>
-      <table className="w-full">
-        <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Part</th><th className="th">Part warranty</th><th className="th text-right">In-hand</th><th className="th text-right">ASC price</th><th className="th w-24">Qty</th></tr></thead>
-        <tbody className="divide-y divide-slate-100">
-          {parts.map((p) => {
-            const pw = partWarranty(asset, p, ctx)
-            const stock = inventory.find((i) => i.scId === t.scId && i.partId === p.id)
-            const avail = stock ? stock.qty - stock.reserved : 0
-            return (
-              <tr key={p.id}>
-                <td className="td"><p className="font-medium">{p.name}</p><p className="text-xs text-slate-400">{p.code}</p></td>
-                <td className="td"><Badge tone={pw.covered ? 'emerald' : 'rose'}>{pw.covered ? 'Covered' : 'Chargeable'}</Badge><p className="mt-0.5 text-[11px] text-slate-400">{pw.basis}</p></td>
-                <td className="td text-right">{avail > 0 ? <Badge tone="emerald">{avail}</Badge> : <Badge tone="slate">0</Badge>}</td>
-                <td className="td text-right">{fmtINR(p.ascPrice)}</td>
-                <td className="td"><input type="number" min={0} max={5} className="input py-1" value={sel[p.id] ?? 0} onChange={(e) => setSel({ ...sel, [p.id]: Number(e.target.value) })} /></td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
+      <div className="overflow-x-auto">
+        <table className="w-full">
+          <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Part</th><th className="th">Part warranty</th><th className="th text-right">In-hand</th><th className="th text-right">ASC price</th><th className="th w-24">Qty</th></tr></thead>
+          <tbody className="divide-y divide-slate-100">
+            {parts.map((p) => {
+              const pw = partWarranty(asset, p, ctx)
+              const stock = inventory.find((i) => i.scId === t.scId && i.partId === p.id)
+              const avail = stock ? stock.qty - stock.reserved : 0
+              return (
+                <tr key={p.id}>
+                  <td className="td"><p className="font-medium">{p.name}</p><p className="text-xs text-slate-400">{p.code}</p></td>
+                  <td className="td"><Badge tone={pw.covered ? 'emerald' : 'rose'}>{pw.covered ? 'Covered' : 'Chargeable'}</Badge><p className="mt-0.5 text-[11px] text-slate-400">{pw.basis}</p></td>
+                  <td className="td text-right">{avail > 0 ? <Badge tone="emerald">{avail}</Badge> : <Badge tone="slate">0</Badge>}</td>
+                  <td className="td text-right">{fmtINR(p.ascPrice)}</td>
+                  <td className="td"><input type="number" min={0} max={5} className="input py-1" value={sel[p.id] ?? 0} onChange={(e) => setSel({ ...sel, [p.id]: Number(e.target.value) })} /></td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
       <div className="mt-4 rounded-lg border border-slate-200 p-3">
         <p className="label">Mandatory evidence</p>
         <div className="flex flex-wrap gap-4 text-sm">

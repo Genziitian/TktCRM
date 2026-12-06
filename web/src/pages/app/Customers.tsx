@@ -78,7 +78,7 @@ export function CustomerDetail() {
     <div>
       <Link to="/app/customers" className="mb-3 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800"><ArrowLeft size={14} /> Customers</Link>
       <PageHeader title={c.name} subtitle={`Customer since ${fmtDate(c.createdAt)} · ${lookup.branch(c.branchCode)?.name} branch`} actions={<Link to="/app/tickets/new" className="btn-primary">+ New ticket</Link>} />
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Card title="Contact">
           <div className="space-y-2 text-sm text-slate-700">
             <p className="flex items-center gap-2"><Phone size={14} /> {c.mobile}{c.altMobile && ` / ${c.altMobile}`}</p>
@@ -117,21 +117,23 @@ export function CustomerDetail() {
       </div>
       <Card title={`Ticket history (${myTickets.length}) — last 5 years`} className="mt-5" pad={false}>
         {myTickets.length === 0 ? <Empty /> : (
-          <table className="w-full">
-            <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Ticket</th><th className="th">Product</th><th className="th">Type</th><th className="th">Status</th><th className="th">Feedback</th><th className="th">Created</th></tr></thead>
-            <tbody className="divide-y divide-slate-100">
-              {myTickets.map((t) => (
-                <tr key={t.id} className="hover:bg-[#f8fafc]">
-                  <td className="td"><Link className="font-medium text-brand-700 hover:underline" to={`/app/tickets/${t.id}`}>{t.number}</Link></td>
-                  <td className="td">{lookup.product(assets.find((a) => a.id === t.assetId)?.productId ?? '')?.name}</td>
-                  <td className="td">{t.callType}</td>
-                  <td className="td"><StatusBadge s={t.status} /></td>
-                  <td className="td">{t.closureCode ? <Badge tone={t.closureCode === 'Happy' ? 'emerald' : 'rose'}>{t.closureCode}</Badge> : '—'}</td>
-                  <td className="td">{fmtDate(t.createdAt)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="border-b border-[#eef0f4] bg-[#fafbfc]"><tr><th className="th">Ticket</th><th className="th">Product</th><th className="th">Type</th><th className="th">Status</th><th className="th">Feedback</th><th className="th">Created</th></tr></thead>
+              <tbody className="divide-y divide-slate-100">
+                {myTickets.map((t) => (
+                  <tr key={t.id} className="hover:bg-[#f8fafc]">
+                    <td className="td"><Link className="font-medium text-brand-700 hover:underline" to={`/app/tickets/${t.id}`}>{t.number}</Link></td>
+                    <td className="td">{lookup.product(assets.find((a) => a.id === t.assetId)?.productId ?? '')?.name}</td>
+                    <td className="td">{t.callType}</td>
+                    <td className="td"><StatusBadge s={t.status} /></td>
+                    <td className="td">{t.closureCode ? <Badge tone={t.closureCode === 'Happy' ? 'emerald' : 'rose'}>{t.closureCode}</Badge> : '—'}</td>
+                    <td className="td">{fmtDate(t.createdAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </Card>
       {sellAmc && <SellAmcModal asset={sellAmc} onClose={() => setSellAmc(null)} />}

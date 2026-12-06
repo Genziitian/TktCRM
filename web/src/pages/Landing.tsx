@@ -601,12 +601,12 @@ export default function Landing() {
 
       {/* ============================ FAQ ============================ */}
       <section id="faq" className="tl-wrap">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 48 }}>
+        <div className="tl-faq-layout">
           <div data-reveal>
             <Eyebrow>Questions</Eyebrow>
             <h2 className="tl-serif tl-h2" style={{ fontSize: 'clamp(36px, 4vw, 54px)' }}>What service heads ask us first.</h2>
           </div>
-          <div className="tl-faq" style={{ gridColumn: 'span 2' }} data-reveal>
+          <div className="tl-faq" data-reveal>
             {FAQ.map(([q, a], i) => (
               <div key={q} className={`tl-faq-item${faq === i ? ' open' : ''}`}>
                 <button className="tl-faq-q" onClick={() => setFaq(faq === i ? null : i)} aria-expanded={faq === i}>
